@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Врачи</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav>
+    <a th:href="@{/patients}">Пациенты</a>
+    <a th:href="@{/doctors}">Врачи</a>
+    <a th:href="@{/rooms}">Палаты</a>
+</nav>
+<h1>Врачи</h1>
+<a th:href="@{/doctors/new}">Добавить врача</a>
+<table>
+    <tr>
+        <th>ID</th>
+        <th>ФИО</th>
+        <th>Специальность</th>
+        <th>Действия</th>
+    </tr>
+    <tr th:each="doctor : ${doctors}">
+        <td th:text="${doctor.id}"></td>
+        <td th:text="${doctor.fullName}"></td>
+        <td th:text="${doctor.specialty}"></td>
+        <td>
+            <a th:href="@{/doctors/{id}/edit(id=${doctor.id})}">Изменить</a>
+            <form th:action="@{/doctors/{id}/delete(id=${doctor.id})}" method="post" class="inline">
+                <button type="submit">Удалить</button>
+            </form>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

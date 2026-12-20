@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Палата</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav>
+    <a th:href="@{/patients}">Пациенты</a>
+    <a th:href="@{/doctors}">Врачи</a>
+    <a th:href="@{/rooms}">Палаты</a>
+</nav>
+<h1 th:text="${room.id == null} ? 'Новая палата' : 'Редактирование палаты'"></h1>
+<p class="error" th:if="${error}" th:text="${error}"></p>
+<form th:action="@{/rooms/save}" th:object="${room}" method="post">
+    <input type="hidden" th:field="*{id}">
+
+    <label>Номер палаты</label>
+    <input type="text" th:field="*{roomNumber}" required>
+
+    <label>Этаж</label>
+    <input type="number" th:field="*{floor}">
+
+    <label>Вместимость</label>
+    <input type="number" th:field="*{capacity}">
+
+    <button type="submit">Сохранить</button>
+    <a th:href="@{/rooms}">Отмена</a>
+</form>
+</body>
+</html>

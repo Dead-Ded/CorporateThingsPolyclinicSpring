@@ -1,0 +1,45 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+}
+
+nav a {
+    margin-right: 15px;
+}
+
+table {
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    border: 1px solid #999;
+    padding: 6px 10px;
+}
+
+form.inline {
+    display: inline;
+}
+
+form.inline button {
+    margin-top: 0;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+}
+
+input, select {
+    padding: 4px;
+    width: 250px;
+}
+
+button {
+    margin-top: 15px;
+    padding: 5px 15px;
+}
+
+.error {
+    color: red;
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Пациент</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav>
+    <a th:href="@{/patients}">Пациенты</a>
+    <a th:href="@{/doctors}">Врачи</a>
+    <a th:href="@{/rooms}">Палаты</a>
+</nav>
+<h1 th:text="${patient.id == null} ? 'Новый пациент' : 'Редактирование пациента'"></h1>
+<p class="error" th:if="${error}" th:text="${error}"></p>
+<form th:action="@{/patients/save}" th:object="${patient}" method="post">
+    <input type="hidden" th:field="*{id}">
+
+    <label>ФИО</label>
+    <input type="text" th:field="*{fullName}" required>
+
+    <label>Дата рождения</label>
+    <input type="date" th:field="*{birthDate}">
+
+    <label>Лечащий врач</label>
+    <select name="doctorId">
+        <option value="">не назначен</option>
+        <option th:each="d : ${doctors}"
+                th:value="${d.id}"
+                th:text="${d.fullName}"
+                th:selected="${doctorId != null and doctorId == d.id}"></option>
+    </select>
+
+    <label>Палата</label>
+    <select name="roomId">
+        <option value="">не назначена</option>
+        <option th:each="r : ${rooms}"
+                th:value="${r.id}"
+                th:text="${r.roomNumber}"
+                th:selected="${roomId != null and roomId == r.id}"></option>
+    </select>
+
+    <button type="submit">Сохранить</button>
+    <a th:href="@{/patients}">Отмена</a>
+</form>
+</body>
+</html>

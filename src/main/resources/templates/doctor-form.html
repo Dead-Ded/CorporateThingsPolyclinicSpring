@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Врач</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav>
+    <a th:href="@{/patients}">Пациенты</a>
+    <a th:href="@{/doctors}">Врачи</a>
+    <a th:href="@{/rooms}">Палаты</a>
+</nav>
+<h1 th:text="${doctor.id == null} ? 'Новый врач' : 'Редактирование врача'"></h1>
+<p class="error" th:if="${error}" th:text="${error}"></p>
+<form th:action="@{/doctors/save}" th:object="${doctor}" method="post">
+    <input type="hidden" th:field="*{id}">
+
+    <label>ФИО</label>
+    <input type="text" th:field="*{fullName}" required>
+
+    <label>Специальность</label>
+    <input type="text" th:field="*{specialty}">
+
+    <button type="submit">Сохранить</button>
+    <a th:href="@{/doctors}">Отмена</a>
+</form>
+</body>
+</html>

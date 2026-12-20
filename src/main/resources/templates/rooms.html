@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Палаты</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav>
+    <a th:href="@{/patients}">Пациенты</a>
+    <a th:href="@{/doctors}">Врачи</a>
+    <a th:href="@{/rooms}">Палаты</a>
+</nav>
+<h1>Палаты</h1>
+<a th:href="@{/rooms/new}">Добавить палату</a>
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Номер</th>
+        <th>Этаж</th>
+        <th>Вместимость</th>
+        <th>Действия</th>
+    </tr>
+    <tr th:each="room : ${rooms}">
+        <td th:text="${room.id}"></td>
+        <td th:text="${room.roomNumber}"></td>
+        <td th:text="${room.floor}"></td>
+        <td th:text="${room.capacity}"></td>
+        <td>
+            <a th:href="@{/rooms/{id}/edit(id=${room.id})}">Изменить</a>
+            <form th:action="@{/rooms/{id}/delete(id=${room.id})}" method="post" class="inline">
+                <button type="submit">Удалить</button>
+            </form>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
